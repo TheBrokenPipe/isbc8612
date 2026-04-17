@@ -1,0 +1,12 @@
+isbc86_12
+testdata/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*.out
+*.log
+.DS_Store
+.codex
+.claude

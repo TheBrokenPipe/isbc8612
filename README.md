@@ -84,11 +84,11 @@ Default bundled runtime assets:
 
 ## Configuration
 
-The emulator reads `isbc86_12.conf` by default. You can override config values on the command line.
+The emulator reads `isbc86_12.conf` by default. You can override config values on the command line, or pass a config file directly as the first positional argument.
 
 Supported config keys:
 
-- `rom`: path to the 4 KiB ROM image
+- `rom`: path to a 2 KiB, 4 KiB, 8 KiB, or 16 KiB ROM image
 - `ram`: RAM size in KiB
 - `drive_a`: path to drive A image
 - `drive_a_wp`: `0` or `1`
@@ -101,7 +101,7 @@ Supported config keys:
 
 Supported CLI options:
 
-- `--config <file>`
+- `<config-file>`: optional positional config file
 - `--rom <file>`
 - `--drive-a <file>`
 - `--boot <file>`: alias for `--drive-a`
@@ -116,6 +116,8 @@ Notes:
 
 - paths are not hardcoded to a developer machine; use repo-relative or absolute paths as appropriate for your environment
 - the emulator requires a ROM path and RAM size, either from config or CLI
+- ROM images must be exactly `2`, `4`, `8`, or `16` KiB; they are mapped at the top of the 1 MiB address space
+- RAM sizes must be specified in `2` KiB increments; values below `32` KiB are raised to `32` KiB, and values above `1024 KiB - ROM size` are capped
 - the bundled CP/M-86 setup expects at least `128` KiB of RAM
 
 ## Debugger

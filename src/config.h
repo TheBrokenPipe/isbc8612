@@ -11,6 +11,7 @@ typedef struct {
     const char *drive_b_path;
     int drive_b_wp;
     uint32_t ram_size;
+    uint32_t rom_size;
     const char *console_input_path;
     uint64_t max_instructions;
     int trace_fdc;

@@ -25,8 +25,13 @@ static int read_exact_file(const char *path, uint8_t *dest, size_t limit)
         fclose(fp);
         return 0;
     }
+    if (total != limit || fgetc(fp) != EOF) {
+        fprintf(stderr, "failed to read %s: expected %zu bytes\n", path, limit);
+        fclose(fp);
+        return 0;
+    }
     fclose(fp);
-    return total > 0;
+    return 1;
 }
 
 static int open_floppy(isbc_machine_t *m, int drive, const char *path, int force_readonly)
@@ -725,7 +730,7 @@ void isbc_machine_init(isbc_machine_t *m, const isbc_config_t *cfg)
     m->console_pending_char = -1;
     m->console_queued_char = -1;
 
-    isbc_memory_init(&m->memory, cfg->ram_size);
+    isbc_memory_init(&m->memory, cfg->ram_size, cfg->rom_size);
     isbc_fdc204_init(&m->fdc);
     usart8251_init(&m->usart);
     pit8253_init(&m->pit);
@@ -745,7 +750,7 @@ void isbc_machine_init(isbc_machine_t *m, const isbc_config_t *cfg)
 
 int isbc_machine_load(isbc_machine_t *m)
 {
-    if (!read_exact_file(m->cfg.rom_path, m->memory.rom, ISBC_ROM_SIZE))
+    if (!read_exact_file(m->cfg.rom_path, m->memory.rom, m->cfg.rom_size))
         return 0;
     if (m->cfg.drive_a_path && !open_floppy(m, 0, m->cfg.drive_a_path, m->cfg.drive_a_wp))
         return 0;

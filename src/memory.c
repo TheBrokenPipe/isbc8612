@@ -8,14 +8,12 @@ static uint32_t wrap_addr(uint32_t addr)
     return addr & 0xFFFFFu;
 }
 
-void isbc_memory_init(isbc_memory_t *mem, uint32_t ram_size)
+void isbc_memory_init(isbc_memory_t *mem, uint32_t ram_size, uint32_t rom_size)
 {
     memset(mem, 0, sizeof(*mem));
-    if (ram_size < ISBC_RAM_MIN)
-        ram_size = ISBC_RAM_MIN;
-    if (ram_size > ISBC_RAM_MAX)
-        ram_size = ISBC_RAM_MAX;
     mem->ram_size = ram_size;
+    mem->rom_size = rom_size;
+    mem->rom_base = ISBC_ADDR_SPACE - rom_size;
     mem->ram = calloc(1, ram_size);
 }
 
@@ -31,8 +29,8 @@ uint8_t isbc_memory_read8(void *ctx, uint32_t addr)
     addr = wrap_addr(addr);
     if (addr < mem->ram_size)
         return mem->ram[addr];
-    if (addr >= ISBC_ROM_BASE)
-        return mem->rom[addr - ISBC_ROM_BASE];
+    if (addr >= mem->rom_base)
+        return mem->rom[addr - mem->rom_base];
     return 0xFF;
 }
 

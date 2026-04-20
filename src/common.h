@@ -5,10 +5,10 @@
 #include <stdint.h>
 
 #define ISBC_ADDR_SPACE 0x100000u
-#define ISBC_ROM_BASE 0xFF000u
-#define ISBC_ROM_SIZE 0x1000u
+#define ISBC_ROM_MIN (2u * 1024u)
+#define ISBC_ROM_MAX (16u * 1024u)
+#define ISBC_RAM_GRANULARITY (2u * 1024u)
 #define ISBC_RAM_MIN (32u * 1024u)
-#define ISBC_RAM_MAX (1020u * 1024u)
 #define ISBC_RAM_DEFAULT (64u * 1024u)
 
 typedef struct {
